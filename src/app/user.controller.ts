@@ -17,10 +17,7 @@ export class UserController {
     const user = await this.userService.create(userData);
 
     // Retourne les données chiffrées
-    return this.securityService.prepareSecureResponse({
-      success: true,
-      user: user
-    });
+    return this.securityService.prepareSecureResponse(user);
   }
 
   @Get(':id')
